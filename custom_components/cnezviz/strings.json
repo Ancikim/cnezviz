@@ -1,0 +1,249 @@
+{
+  "config": {
+    "abort": {
+      "already_configured_account": "[%key:common::config_flow::abort::already_configured_account%]",
+      "ezviz_cloud_account_missing": "未找到萤石云中国区账号，请重新配置「萤石C6C」。",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "invalid_host": "[%key:common::config_flow::error::invalid_host%]",
+      "mfa_required": "需要验证码，请查收萤石发送的短信或安全消息。"
+    },
+    "flow_title": "{serial}",
+    "step": {
+      "confirm": {
+        "data": {
+          "ffmpeg_arguments": "RTSP 路径",
+          "password": "[%key:common::config_flow::data::password%]",
+          "username": "[%key:common::config_flow::data::username%]"
+        },
+        "description": "自动配置未成功，请确认 IP 为 {ip_address} 的摄像头 {serial} 的 RTSP 凭据。",
+        "title": "发现萤石摄像头"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "[%key:common::config_flow::data::password%]",
+          "username": "[%key:common::config_flow::data::username%]"
+        },
+        "description": "输入凭据以重新登录萤石云中国区账号",
+        "title": "[%key:common::config_flow::title::reauth%]"
+      },
+      "user": {
+        "data": {
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "rtsp_username": "摄像头 RTSP 用户名",
+          "rtsp_password": "摄像头 RTSP 密码（设备验证码）",
+          "ffmpeg_arguments": "RTSP 路径"
+        },
+        "title": "连接萤石云账号",
+        "description": "输入萤石云（中国区）账号和密码，自动连接 api.ys7.com。\n\n下方三项是摄像头本地 RTSP 取流参数，用户名一般是 admin，密码是设备底部标签上的验证码；填好后添加摄像头时不会再要求输入。留空则添加摄像头时会再问一次。"
+      },
+      "mfa": {
+        "data": {
+          "sms_code": "验证码"
+        },
+        "description": "输入萤石发送到账号的验证码，然后再次提交。",
+        "title": "验证萤石云登录"
+      },
+      "init": {
+        "data": {
+          "ffmpeg_arguments": "RTSP 路径",
+          "rtsp_password": "默认 RTSP 密码（设备验证码）",
+          "rtsp_username": "默认 RTSP 用户名",
+          "timeout": "请求超时（秒）"
+        },
+        "description": "RTSP 默认值用于之后新发现的摄像头；已添加的摄像头不受影响。",
+        "title": "萤石C6C 选项"
+      },
+      "camera_pick": {
+        "data": {
+          "serial": "选择摄像头"
+        },
+        "description": "从账号下的设备中选择要添加的摄像头。列表里没有的话，选最后一项手动输入。",
+        "title": "添加摄像头"
+      },
+      "camera_manual": {
+        "data": {
+          "serial": "摄像头序列号",
+          "ip_address": "摄像头本地 IP"
+        },
+        "description": "序列号在设备底部标签上，本地 IP 例如 192.168.1.50。",
+        "title": "手动添加摄像头"
+      },
+      "camera_creds": {
+        "data": {
+          "rtsp_username": "RTSP 用户名",
+          "rtsp_password": "RTSP 密码（设备验证码）",
+          "ffmpeg_arguments": "RTSP 路径"
+        },
+        "description": "为摄像头 {serial}（{ip_address}）填写 RTSP 凭据。用户名一般是 admin，密码是设备底部标签上的验证码。",
+        "title": "填写 RTSP 凭据"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm_schedules_enabled": {
+        "name": "告警计划"
+      },
+      "encrypted": {
+        "name": "视频加密"
+      }
+    },
+    "button": {
+      "ptz_down": {
+        "name": "云台下移"
+      },
+      "ptz_left": {
+        "name": "云台左移"
+      },
+      "ptz_right": {
+        "name": "云台右移"
+      },
+      "ptz_up": {
+        "name": "云台上移"
+      }
+    },
+    "image": {
+      "last_motion_image": {
+        "name": "最近报警图片"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "补光灯"
+      }
+    },
+    "number": {
+      "detection_sensibility": {
+        "name": "检测灵敏度"
+      }
+    },
+    "select": {
+      "alarm_sound_mode": {
+        "name": "报警声音",
+        "state": {
+          "intensive": "强",
+          "silent": "静音",
+          "soft": "柔和"
+        }
+      },
+      "battery_camera_work_mode": {
+        "name": "电池工作模式",
+        "state": {
+          "custom": "自定义",
+          "high_performance": "高性能",
+          "plugged_in": "插电",
+          "power_save": "省电",
+          "super_power_save": "超级省电"
+        }
+      }
+    },
+    "sensor": {
+      "alarm_sound_mod": {
+        "name": "报警声模式"
+      },
+      "last_alarm_time": {
+        "name": "最近报警时间"
+      },
+      "last_alarm_type_code": {
+        "name": "最近报警类型代码"
+      },
+      "last_alarm_type_name": {
+        "name": "最近报警类型"
+      },
+      "local_ip": {
+        "name": "本地 IP"
+      },
+      "pir_status": {
+        "name": "PIR 状态"
+      },
+      "seconds_last_trigger": {
+        "name": "距离上次触发秒数"
+      },
+      "supported_channels": {
+        "name": "通道数"
+      },
+      "wan_ip": {
+        "name": "公网 IP"
+      }
+    },
+    "siren": {
+      "siren": {
+        "name": "警笛"
+      }
+    },
+    "switch": {
+      "all_day_video_recording": {
+        "name": "全天录像"
+      },
+      "audio": {
+        "name": "音频"
+      },
+      "auto_sleep": {
+        "name": "自动休眠"
+      },
+      "flicker_light_on_movement": {
+        "name": "移动闪灯"
+      },
+      "follow_movement": {
+        "name": "跟随移动"
+      },
+      "infrared_light": {
+        "name": "红外灯"
+      },
+      "motion_tracking": {
+        "name": "移动追踪"
+      },
+      "pir_motion_activated_light": {
+        "name": "PIR 移动触发灯"
+      },
+      "privacy": {
+        "name": "隐私遮蔽"
+      },
+      "sleep": {
+        "name": "休眠"
+      },
+      "status_light": {
+        "name": "状态灯"
+      },
+      "tamper_alarm": {
+        "name": "防拆报警"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "ffmpeg_arguments": "传给 FFmpeg 的摄像头参数",
+          "timeout": "请求超时（秒）"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_alarm_detection_sensibility": {
+      "description": "调整移动侦测的灵敏度。",
+      "fields": {
+        "level": {
+          "description": "灵敏度。类型 0（普通摄像头）为 1-6，类型 3（PIR 摄像头）为 1-100。",
+          "name": "灵敏度"
+        },
+        "type_value": {
+          "description": "侦测类型。0 为普通摄像头，3 为 PIR 摄像头。",
+          "name": "类型"
+        }
+      },
+      "name": "设置侦测灵敏度"
+    },
+    "wake_device": {
+      "description": "唤醒休眠中的摄像头，尤其适合电池摄像头。",
+      "name": "唤醒摄像头"
+    }
+  }
+}

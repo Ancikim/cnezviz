@@ -1,0 +1,20 @@
+{
+  "domain": "cnezviz",
+  "name": "萤石C6C",
+  "codeowners": [
+    "@Ancikim"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "ffmpeg"
+  ],
+  "documentation": "https://github.com/Ancikim/cnezviz",
+  "issue_tracker": "https://github.com/Ancikim/cnezviz/issues",
+  "iot_class": "cloud_polling",
+  "loggers": [
+    "paho_mqtt",
+    "custom_components.cnezviz.pyezvizapi_cn"
+  ],
+  "requirements": [],
+  "version": "1.1.0"
+}
